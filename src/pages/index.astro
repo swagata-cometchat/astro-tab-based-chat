@@ -1,0 +1,18 @@
+---
+import TabbedChat from "../components/TabbedChat.jsx";
+import "../styles/tabs-layout.css";   // the CSS from this setup
+// (optional) also import your existing globals.css if you have one
+import "../styles/globals.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tabbed Messaging UI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <!-- Client-only; CometChat needs browser APIs -->
+    <TabbedChat client:only="react" />
+  </body>
+</html>

@@ -1,0 +1,108 @@
+/* Page base (safe with your existing globals.css) */
+html, body { height: 100%; }
+body { margin: 0; }
+
+/* ============ Whole screen ============ */
+.cc-tabbed {
+  display: flex;
+  height: 100vh;     /* fill viewport */
+  width: 100%;
+}
+
+/* ============ Sidebar ============ */
+.cc-tabbed__sidebar {
+  width: 420px;                /* tweak if you like */
+  height: 100%;
+  border-right: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;               /* critical for internal scrolling */
+}
+
+/* The list area (Conversations/Users/Groups/CallLogs) */
+.cc-tabbed__list {
+  flex: 1;
+  min-height: 0;               /* allow it to shrink so internal scroll works */
+  overflow: hidden;            /* keep scroll inside the uikit list */
+}
+
+/* Ensure inner uikit node stretches */
+.cc-tabbed__list > * {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ============ Tabs bar ============ */
+.cometchat-tab-component {
+  display: flex;
+  width: 100%;
+  padding: 0 8px;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px solid var(--cometchat-border-color-light, #F5F5F5);
+  background: var(--cometchat-background-color-01, #FFF);
+}
+
+.cometchat-tab-component__tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 10px 0;
+  gap: 4px;
+  flex: 1 0 0;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.cometchat-tab-component__tab-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--cometchat-icon-color-secondary, #727272);
+  -webkit-mask-size: contain; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat;
+  mask-size: contain; mask-position: center; mask-repeat: no-repeat;
+}
+
+.cometchat-tab-component__tab-text {
+  color: var(--cometchat-text-color-secondary, #727272);
+  text-align: center;
+  font: var(--cometchat-font-caption1-medium, 500 12px Roboto, system-ui, sans-serif);
+}
+
+.cometchat-tab-component__tab-icon-active { background: var(--cometchat-icon-color-highlight, #2F80ED); }
+.cometchat-tab-component__tab-text-active { color: var(--cometchat-text-color-highlight, #2F80ED); }
+
+/* ============ Right side ============ */
+.cc-tabbed__main {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;               /* critical for scrolling */
+}
+
+/* Middle slot that holds the message list and scrolls */
+.cc-tabbed__list-slot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;            /* keep internal scrollbar only */
+}
+
+/* Let the UI Kit message list fill the slot */
+.cc-tabbed__list-slot > * {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Optional polish */
+.cometchat .cometchat-message-composer { border-radius: 0; }
+
+.cc-tabbed__empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--cometchat-text-color-secondary, #727272);
+  background: #fff;
+  font: var(--cometchat-font-body-regular, 400 14px Roboto, system-ui, sans-serif);
+}
